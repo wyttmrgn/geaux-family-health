@@ -7,17 +7,17 @@
 <meta name="description" content="Family practice clinic at 2900 Forsythe Avenue in Monroe, Louisiana, caring for patients from infancy through geriatrics. Call (318) 600-4364.">
 <!-- LAUNCH: delete the next line when this becomes the live site. It keeps the preview copy out of Google. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d0e0f">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Geaux Family Health | Family Practice Clinic in Monroe, LA">
-<meta property="og:description" content="Care for your whole family, under one roof. 2900 Forsythe Avenue, Monroe.">
+<meta property="og:description" content="Care for your whole family, under one roof on Forsythe Avenue in Monroe.">
 <meta property="og:image" content="img/clinic-exterior.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Birthstone+Bounce:wght@500&family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800;900&display=swap">
-<link rel="preload" as="image" href="img/clinic-exterior.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Birthstone+Bounce:wght@500&family=PT+Sans:wght@400;700&display=swap">
+<link rel="preload" as="image" href="img/clinic-exterior.jpg" imagesrcset="img/clinic-exterior-900.jpg 900w, img/clinic-exterior.jpg 1800w" imagesizes="(max-width: 900px) 100vw, 60vw">
 
 <script type="application/ld+json">
 {
@@ -48,419 +48,264 @@
 <style>
 /* ==========================================================
    Geaux Family Health
-   Black and white, taken straight from the logo. No accent color.
-   Montserrat (headings, nav, buttons), Lato (text),
-   Birthstone Bounce (script accent, close to the logo script)
+
+   The page is the sign out front: black and white, the clinic's
+   own lettering, the number 2900, and whether the door is open.
+
+   Type: PT Sans, the face of the logo's FAMILY HEALTH line.
+         Birthstone Bounce once, for the script in the headline.
+   Sizes: 13, 17, 20, 34, 56. Spacing on a 4px grid.
    ========================================================== */
 
 :root {
-  --black: #0d0e0f;
-  --coal: #191b1d;
-  --text: #33373b;
-  --mute: #666c72;
-  --tone: #8a9096;   /* second tone in headings on white */
-  --tone-l: #9ba2a9; /* second tone in headings on black */
-  --soft: #c9ced3;   /* small labels and hovers on black */
-  --grey: #f1f3f4;
-  --line: #dde1e4;
+  --black: #0a0a0a;
+  --surface: #f3f3f3;
+  --ink: #111;        /* text on white */
+  --ink-2: #4a4a4a;
+  --ink-3: #6b6b6b;
+  --on-2: #b9b9b9;    /* text on black, after white */
+  --on-3: #8f8f8f;
+  --rule: rgba(17, 17, 17, .14);
+  --open: #46c079;    /* the one status colour: the clinic is open */
 
-  --head: "Montserrat", Arial, Helvetica, sans-serif;
-  --body: "Lato", Arial, Helvetica, sans-serif;
+  --sans: "PT Sans", "Segoe UI", Arial, sans-serif;
   --script: "Birthstone Bounce", "Segoe Script", cursive;
 
+  --s: 13px;
+  --b: 17px;
+  --m: 20px;
+  --l: 34px;
+  --xl: clamp(36px, 3.9vw, 56px);
+
   --wrap: 1200px;
-  --sec: clamp(44px, 5vw, 68px);
+  --sec: 64px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--text);
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-}
+body { font-family: var(--sans); font-size: var(--b); line-height: 1.55; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
 ul, ol { padding: 0; list-style: none; }
-:focus-visible { outline: 3px solid var(--tone); outline-offset: 2px; }
-section[id] { scroll-margin-top: 84px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+section[id] { scroll-margin-top: 80px; }
 
 .wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
-.icons { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ic--fill { fill: currentColor; stroke: none; }
-
-.skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: #fff; color: var(--black); border: 2px solid var(--black); padding: 10px 16px; font-family: var(--head); font-weight: 700; text-decoration: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -64px; z-index: 200; background: #fff; color: var(--ink); border: 2px solid var(--black); padding: 8px 16px; }
 .skip:focus { top: 12px; }
 
-/* ---------- type ---------- */
+h2 { font-size: var(--l); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+h3 { font-size: var(--b); font-weight: 700; line-height: 1.3; }
 
-h1, h2, h3 { font-family: var(--head); color: var(--black); text-transform: uppercase; }
-h2 { font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.1; letter-spacing: -.005em; }
-h2 span { color: var(--tone); }
-h3 { font-weight: 700; font-size: 1rem; line-height: 1.25; letter-spacing: .03em; }
-.script { font-family: var(--script); font-weight: 500; text-transform: none; letter-spacing: 0; }
+/* spaced capitals, the way FAMILY HEALTH is set in the logo */
+.caps { font-size: var(--s); line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; }
 
-.head { max-width: 720px; margin-bottom: clamp(22px, 2.6vw, 32px); }
-.head--center { margin-inline: auto; text-align: center; }
-.head p { margin-top: 9px; font-size: 1.08rem; color: var(--mute); }
-
-/* ---------- buttons ---------- */
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 50px; padding: 10px 26px;
-  border: 2px solid transparent; border-radius: 2px;
-  font: 700 .82rem/1.2 var(--head); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
-}
-.btn--white { background: #fff; color: var(--black); }
-.btn--white:hover { background: var(--soft); }
-.btn--black { background: var(--black); color: #fff; }
-.btn--black:hover { background: #3a3f44; }
-.btn--ghost { border-color: #fff; color: #fff; }
-.btn--ghost:hover { background: #fff; color: var(--black); }
-.btn--line { border-color: var(--black); color: var(--black); }
-.btn--line:hover { background: var(--black); color: #fff; }
-
-.go { display: inline-flex; align-items: center; gap: 10px; font: 700 .8rem/1.2 var(--head); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: var(--black); padding-bottom: 4px; border-bottom: 2px solid var(--black); }
-.go .ic { transition: transform .2s; }
-.go:hover .ic { transform: translateX(4px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 2px; background: var(--black); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s; }
+.btn:hover { background: #2e2e2e; }
+.btn--white { background: #fff; color: var(--ink); }
+.btn--white:hover { background: #dcdcdc; }
 
 /* ---------- preview notice ---------- */
 
-.notice { background: #e7eaec; color: #5a6066; font-size: .78rem; text-align: center; padding: 6px 16px; }
+.notice { background: var(--surface); color: var(--ink-3); font-size: var(--s); text-align: center; padding: 8px 16px; }
 
-/* ---------- utility bar ---------- */
+/* ---------- header: the logo hangs from it on a black tab ---------- */
 
-.util { background: var(--black); color: #fff; font: 600 .7rem/1 var(--head); letter-spacing: .1em; text-transform: uppercase; }
-.util__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 38px; padding-left: 206px; }
-.util a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.util a:hover { color: var(--soft); }
-.util .ic { width: 15px; height: 15px; }
-.util__status { display: inline-flex; align-items: center; gap: 9px; }
-.util__status i { width: 8px; height: 8px; border-radius: 50%; background: #8b9196; flex: none; }
-.util__status.is-open i { background: #37d67a; }
-.util__links { display: flex; align-items: center; gap: 28px; }
+.hdr { position: sticky; top: 0; z-index: 60; background: #fff; box-shadow: 0 1px 0 var(--rule); }
+.hdr__in { position: relative; display: flex; align-items: center; gap: 32px; height: 72px; padding-left: 216px; transition: height .2s; }
 
-/* ---------- header with the logo tab ---------- */
-
-.hdr { position: sticky; top: 0; z-index: 60; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .1); }
-.hdr__in { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 34px; height: 76px; padding-left: 206px; transition: height .2s; }
-
-.tab {
-  position: absolute; left: 0; top: -38px; z-index: 2;
-  width: 186px; height: 166px; padding-bottom: 14px;
-  display: grid; place-items: center;
-  background: var(--black);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 0 100%);
-}
-.tab img { width: 142px; }
+.tab { position: absolute; left: 0; top: 0; z-index: 2; width: 184px; height: 132px; padding-bottom: 12px; display: grid; place-items: center; background: var(--black); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 0 100%); }
+.tab img { width: 140px; }
 .tab__mini { display: none; }
-
-.hdr.is-stuck .hdr__in { height: 66px; }
-.hdr.is-stuck .tab { top: 0; width: 150px; height: 66px; padding: 0; clip-path: none; }
+.hdr.is-stuck .hdr__in { height: 64px; }
+.hdr.is-stuck .tab { width: 152px; height: 64px; padding: 0; clip-path: none; }
 .hdr.is-stuck .tab__full { display: none; }
-.hdr.is-stuck .tab__mini { display: block; width: 86px; }
+.hdr.is-stuck .tab__mini { display: block; width: 84px; }
 
 .nav { display: flex; align-items: center; gap: 32px; }
-.nav a { font: 600 .8rem/1 var(--head); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--black); padding: 10px 0; border-bottom: 2px solid transparent; }
-.nav a:hover { color: var(--black); border-bottom-color: var(--black); }
-.nav .nav__call { display: none; }
-.hdr__cta { min-height: 46px; padding: 8px 22px; }
+.nav a { text-decoration: none; padding: 8px 0; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; }
+.nav__call { display: none; }
+
+/* the call button only appears once the bar under the hero has scrolled away */
+.hdr__call { margin-left: auto; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s, background .15s; }
+.past .hdr__call { opacity: 1; visibility: visible; }
 .menu { display: none; }
 
-/* ---------- hero ---------- */
+/* ---------- hero: their building and sign ---------- */
 
-.hero { position: relative; height: clamp(520px, 39vw, 570px); background: var(--black); overflow: hidden; }
-.hero__img { position: absolute; left: 0; top: 0; width: calc(48% + 150px); height: 100%; object-fit: cover; object-position: 12% 64%; }
-.hero__edge, .hero__panel { position: absolute; top: 0; bottom: 0; right: 0; clip-path: polygon(128px 0, 100% 0, 100% 100%, 0 100%); }
-.hero__edge { width: calc(52% + 20px); background: #fff; }
-.hero__panel { width: 52%; background: var(--black); display: flex; align-items: center; }
-.hero__copy { padding: 0 max(24px, calc((100vw - var(--wrap)) / 2)) 48px 168px; color: #fff; }
-.hero__lead { font: 600 .78rem/1.4 var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
-h1 { margin-top: 11px; color: #fff; font-weight: 800; font-size: clamp(2.1rem, 3.7vw, 3.4rem); line-height: 1.04; letter-spacing: -.01em; }
-h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-height: .86; color: #fff; transform: rotate(-3deg); transform-origin: left center; }
-.hero__text { margin-top: 18px; max-width: 30em; font-size: 1.08rem; color: rgba(255, 255, 255, .84); }
-.hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.hero__btns .btn { padding-inline: 20px; letter-spacing: .07em; }
+.hero { position: relative; height: clamp(440px, 36vw, 520px); background: var(--black); overflow: hidden; }
+.hero__img { position: absolute; left: 0; top: 0; width: calc(50% + 140px); height: 100%; object-fit: cover; object-position: 12% 64%; }
+.hero__panel { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; background: var(--black); color: #fff; display: flex; align-items: center; clip-path: polygon(120px 0, 100% 0, 100% 100%, 0 100%); }
+.hero__copy { padding: 0 max(24px, calc((100vw - var(--wrap)) / 2)) 44px 152px; }
+h1 { font-size: var(--xl); font-weight: 700; line-height: 1.06; letter-spacing: .04em; text-transform: uppercase; }
+h1 .script { display: block; margin: 4px 0 0 -2px; font-family: var(--script); font-weight: 500; font-size: 1.36em; line-height: .9; letter-spacing: 0; text-transform: none; transform: rotate(-3deg); transform-origin: left center; }
+.hero__text { margin-top: 24px; max-width: 26em; font-size: var(--m); line-height: 1.45; color: var(--on-2); }
 
-/* bar that straddles the bottom of the hero */
-.strap { position: relative; z-index: 5; margin-top: -46px; display: grid; grid-template-columns: 1fr auto; box-shadow: 0 16px 40px rgba(0, 0, 0, .16); }
-.strap__msg { background: var(--black); padding: 20px 34px; display: flex; flex-direction: column; justify-content: center; }
-.strap__msg strong { font: 800 1.35rem/1.2 var(--head); text-transform: uppercase; color: #fff; }
-.strap__msg span { margin-top: 4px; color: rgba(255, 255, 255, .74); }
-.strap__cta { background: #fff; color: var(--black); border: 2px solid var(--black); padding: 18px 32px; display: flex; align-items: center; gap: 34px; text-decoration: none; transition: background .2s; }
-.strap__cta:hover { background: #e7eaec; }
-.strap__cta small { display: block; font: 700 .72rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 8px; }
-.strap__cta b { font: 800 1.55rem/1 var(--head); white-space: nowrap; }
-.strap__cta .ic { width: 30px; height: 30px; stroke-width: 2; }
+/* ---------- the bar: open or closed, where, and the number ---------- */
 
-/* ---------- about ---------- */
+.now { position: relative; z-index: 5; margin-top: -44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; background: var(--black); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); }
+.now > * { padding: 24px 32px; }
+.now__state { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.now__line { display: flex; align-items: center; gap: 12px; font-size: var(--m); font-weight: 700; line-height: 1.2; }
+.now__line i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--on-3); }
+.is-open .now__line i { background: var(--open); }
+.now__hours { padding-left: 24px; font-size: var(--s); color: var(--on-2); }
 
-.about { padding: var(--sec) 0; }
-.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 4.4vw, 60px); align-items: center; }
-.about__text p { margin-top: 12px; }
-.about__text .lead { font-size: 1.14rem; color: var(--black); }
-.about__text h3 { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
-.checks { margin-top: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; font-weight: 700; color: var(--black); }
-.checks li { position: relative; padding-left: 30px; }
-.checks li::before { content: ""; position: absolute; left: 4px; top: .28em; width: 8px; height: 14px; border: solid var(--black); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.about__text .btn { margin-top: 24px; }
+.addr { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+.n2900 { display: grid; flex: none; font-size: var(--m); line-height: 20px; text-align: center; }
+.n2900 i { font-style: normal; }
+.addr__t { line-height: 1.4; }
+.addr__t u { text-decoration: underline; }
+.addr:hover .addr__t u { text-decoration-thickness: 2px; }
 
-.about__media { position: relative; padding: 0 24px 24px 0; }
-.about__media::before { content: ""; position: absolute; right: 0; bottom: 0; width: 64%; height: 60%; background: var(--black); }
-.about__media img { position: relative; width: 100%; aspect-ratio: 5 / 3.9; object-fit: cover; }
-.rated { position: absolute; left: -22px; top: 30px; z-index: 2; background: var(--black); color: #fff; padding: 16px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; }
-.rated b { font: 800 2rem/1 var(--head); }
-.rated small { display: block; margin-top: 5px; font: 600 .66rem/1 var(--head); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+.now__call { display: flex; flex-direction: column; justify-content: center; gap: 4px; background: #fff; color: var(--ink); border: 2px solid var(--black); text-decoration: none; transition: background .15s; }
+.now__call:hover { background: #e8e8e8; }
+.now__call .caps { color: var(--ink-3); }
+.now__call b { font-size: var(--l); line-height: 1.1; white-space: nowrap; }
 
-.stars { position: relative; display: inline-flex; color: #565b60; line-height: 0; }
-.stars svg { width: 16px; height: 16px; flex: none; }
-.stars__on { position: absolute; inset: 0; display: flex; overflow: hidden; width: 92%; color: #fff; }
-.stars--full { color: #fff; }
+/* ---------- sections ---------- */
 
-/* ---------- services ---------- */
+.sec { padding: var(--sec) 0; }
+.sec--grey { background: var(--surface); }
+.sec h2 { margin-bottom: 32px; }
+.two { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+.two h2 { margin-bottom: 0; }
 
-.services { background: var(--grey); padding: var(--sec) 0; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.tile { background: #fff; display: flex; flex-direction: column; border-bottom: 4px solid var(--black); transition: border-color .2s; }
-.tile:hover { border-bottom-color: var(--tone); }
-.tile__img { position: relative; overflow: hidden; }
-.tile__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
-.tile:hover .tile__img img { transform: scale(1.05); }
-.tile__plate {
-  position: absolute; left: 0; bottom: 0; background: var(--black); color: #fff;
-  padding: 12px 34px 12px 20px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
-  transition: background .2s;
-}
-.tile:hover .tile__plate { background: #fff; }
-.tile__plate h3 { color: #fff; font-weight: 800; font-size: .95rem; }
-.tile__plate span { display: block; margin-top: 4px; font: 700 .66rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); transition: color .2s; }
-.tile:hover .tile__plate span, .tile:hover .tile__plate h3 { color: var(--black); }
-.tile__body { padding: 16px 20px 18px; flex: 1; }
-.tile__body p { font-size: .97rem; color: var(--mute); }
-.tile__body ul { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 5px; font-size: .97rem; font-weight: 700; color: var(--black); }
-.tile__body li { position: relative; padding-left: 26px; }
-.tile__body li::before { content: ""; position: absolute; left: 4px; top: .3em; width: 7px; height: 12px; border: solid var(--black); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.about .lead { font-size: var(--m); line-height: 1.45; }
+.about .lead + p { margin-top: 16px; color: var(--ink-2); }
 
-.services__foot { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; text-align: center; }
-.services__foot p { font: 700 1.05rem/1.3 var(--head); color: var(--black); }
+/* care by age, set as a plain ledger */
+.ages li { display: grid; grid-template-columns: 3fr 2fr 7fr; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule); }
+.ages li:last-child { border-bottom: 1px solid var(--rule); }
+.ages h3 { font-size: var(--m); }
+.ages span { color: var(--ink-3); }
+.ages p { color: var(--ink-2); }
+.ages__ask { margin-top: 24px; }
 
-/* ---------- providers ---------- */
+/* providers */
+.team p { margin-top: 16px; color: var(--ink-2); }
+.people { display: grid; gap: 24px; }
+.people h3 { font-size: var(--m); }
+.people span { display: block; color: var(--ink-3); }
+.said { margin-top: 32px; font-size: var(--m); line-height: 1.45; }
+.said cite, .quotes cite { display: block; margin-top: 8px; font-size: var(--s); font-style: normal; color: var(--ink-3); }
 
-.team { position: relative; overflow: hidden; background: var(--black); color: #fff; padding: var(--sec) 0; }
-.team::after {
-  content: ""; position: absolute; right: -70px; top: 50%; width: 520px; height: 520px; transform: translateY(-50%);
-  background: #fff; opacity: .045; pointer-events: none;
-  -webkit-mask: url(img/fleur-black.png) center / contain no-repeat;
-          mask: url(img/fleur-black.png) center / contain no-repeat;
-}
-.team .wrap { position: relative; z-index: 1; }
-.team__grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(30px, 4.4vw, 60px); align-items: center; }
-.team h2 { color: #fff; }
-.team h2 span { color: var(--tone-l); }
-.team__grid > div > p { margin-top: 12px; color: rgba(255, 255, 255, .78); }
-.team blockquote { margin-top: 20px; padding: 4px 0 4px 22px; border-left: 4px solid #fff; font-size: 1.14rem; color: #fff; }
-.team cite { display: block; margin-top: 8px; font: 600 .7rem/1 var(--head); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: rgba(255, 255, 255, .6); }
+/* reviews */
+.reviews h2 { margin-bottom: 8px; }
+.reviews__score { margin-bottom: 40px; color: var(--ink-2); }
+.quotes { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+.quotes__lead blockquote { font-size: var(--l); line-height: 1.2; letter-spacing: -.01em; }
+.quotes__rest { display: grid; gap: 32px; }
+.quotes__rest blockquote { font-size: var(--m); line-height: 1.45; }
+.reviews__more { display: inline-block; margin-top: 40px; }
 
-.plates { display: grid; gap: 14px; }
-.plate { background: var(--coal); border-left: 6px solid #fff; padding: 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
-.plate h3 { color: #fff; font-weight: 800; font-size: 1.4rem; letter-spacing: 0; }
-.plate p { margin-top: 5px; color: rgba(255, 255, 255, .66); }
-.plate .ok { display: inline-flex; align-items: center; gap: 9px; font: 700 .68rem/1 var(--head); letter-spacing: .12em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255, 255, 255, .28); padding: 10px 14px; white-space: nowrap; }
-.plate .ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+/* first visit */
+.first__intro { margin-top: 12px; color: var(--ink-2); }
+.steps { margin-top: 32px; display: grid; gap: 24px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; }
+.steps li::before { content: counter(s); grid-row: span 2; font-size: var(--l); line-height: 1; color: var(--ink-3); }
+.steps p { color: var(--ink-2); }
+.sign figcaption { margin-top: 12px; font-size: var(--s); color: var(--ink-3); }
+.sign img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% 50%; }
+.know { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.know p { margin-top: 4px; color: var(--ink-2); }
 
-/* ---------- reviews ---------- */
+/* call */
+.call { background: var(--black); color: #fff; padding: var(--sec) 0; }
+.call .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.call p { margin-top: 12px; color: var(--on-2); }
+.call__num { font-size: var(--xl); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
+.call__num:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
-.reviews { padding: var(--sec) 0; }
-.scores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
-.score { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--line); padding: 12px 18px; font-size: .97rem; color: var(--text); }
-.score b { font: 800 1.15rem/1 var(--head); color: var(--black); }
-.score .stars { color: #cfd4d8; }
-.score .stars__on { color: var(--black); }
+/* contact */
+.find { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+.find__blocks { display: grid; grid-template-columns: auto 1fr; gap: 24px 48px; align-items: center; }
+.find__mail { overflow-wrap: anywhere; }
+.hours { width: 100%; margin-top: 32px; border-collapse: collapse; }
+.hours caption { text-align: left; padding-bottom: 8px; color: var(--ink-3); }
+.hours th, .hours td { padding: 8px 0; border-top: 1px solid var(--rule); font-weight: 400; text-align: left; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 1px solid var(--rule); }
+.hours td { text-align: right; }
+.hours .closed td { color: var(--ink-3); }
+.hours .today th, .hours .today td { font-weight: 700; }
+.hours .today th::after { content: " (today)"; font-weight: 400; color: var(--ink-3); }
+.map { min-height: 420px; height: 100%; background: var(--surface); }
+.map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; }
 
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.quote { background: var(--black); padding: 26px 26px 22px; display: flex; flex-direction: column; border-top: 4px solid var(--black); }
-.quote::before { content: "\201C"; font: 900 4.6rem/.7 var(--head); color: #fff; height: 34px; }
-.quote blockquote { margin-top: 6px; font-size: 1.22rem; line-height: 1.42; color: #fff; flex: 1; }
-.quote footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .18); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.quote cite { font: 700 .78rem/1.2 var(--head); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: #fff; }
-.quote cite small { display: block; margin-top: 5px; font: 400 .84rem/1 var(--body); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .62); }
-.reviews__foot { margin-top: 26px; text-align: center; }
+/* footer */
+.foot { background: var(--black); color: var(--on-2); padding: 48px 0 24px; }
+.foot__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.foot__logo { width: 176px; }
+.foot__top p { max-width: 30em; }
+.foot__top a { color: #fff; }
+.legal { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: var(--s); color: var(--on-3); }
 
-/* ---------- first visit ---------- */
-
-.first { background: var(--grey); padding: var(--sec) 0; }
-.first__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 4.4vw, 56px); align-items: center; }
-.first__grid > div > p { margin-top: 9px; font-size: 1.08rem; color: var(--mute); }
-.steps { margin-top: 22px; display: grid; gap: 14px; counter-reset: s; }
-.steps li { counter-increment: s; position: relative; padding-left: 78px; min-height: 56px; }
-.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 56px; height: 56px; display: grid; place-items: center; background: var(--black); color: #fff; font: 800 1.4rem/1 var(--head); }
-.steps h3 { font-size: 1.02rem; padding-top: 3px; }
-.steps p { margin-top: 5px; }
-.steps a { color: var(--black); font-weight: 700; }
-
-.signfig { margin: 0; }
-.signfig img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% 50%; }
-.signfig figcaption { display: flex; background: var(--black); color: #fff; font-size: .95rem; line-height: 1.45; }
-.signfig figcaption i { flex: none; width: 56px; display: grid; place-items: center; background: #fff; color: var(--black); }
-.signfig figcaption span { padding: 14px 18px; }
-
-.know { margin-top: clamp(26px, 3.2vw, 38px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.know div { background: #fff; padding: 20px 22px 20px; border-top: 4px solid var(--black); }
-.know .ic { width: 28px; height: 28px; color: var(--black); }
-.know h3 { margin: 10px 0 4px; }
-.know p { font-size: .97rem; color: var(--mute); }
-
-/* ---------- call band ---------- */
-
-.band { position: relative; overflow: hidden; background: var(--black); color: #fff; text-align: center; padding: clamp(44px, 5.2vw, 68px) 0; }
-.band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: grayscale(1) contrast(1.15); }
-.band::after { content: ""; position: absolute; inset: 0; background: rgba(13, 14, 15, .82); }
-.band .wrap { position: relative; z-index: 1; }
-.band .script { font-size: clamp(2.6rem, 5vw, 3.9rem); line-height: 1; transform: rotate(-3deg); }
-.band h2 { color: #fff; font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: .14em; margin-top: 10px; }
-.band__phone { display: inline-block; margin-top: 5px; font: 800 clamp(2.5rem, 7vw, 4.8rem)/1.05 var(--head); letter-spacing: -.01em; text-decoration: none; }
-.band__phone:hover { color: var(--soft); }
-.band__hours { margin-top: 7px; font-size: 1.08rem; color: rgba(255, 255, 255, .88); }
-.band__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
-.band .script { color: #fff; }
-
-/* ---------- contact ---------- */
-
-.contact { padding: var(--sec) 0; }
-.contact__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 52px); }
-.cblocks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
-.cblock h3 { font-size: .74rem; letter-spacing: .16em; color: var(--mute); margin-bottom: 8px; }
-.cblock p { font: 700 1.08rem/1.45 var(--head); color: var(--black); }
-.cblock p small { display: block; font: 400 .95rem/1.5 var(--body); color: var(--mute); }
-.cblock a { text-decoration: none; }
-.cblock a:hover { text-decoration: underline; }
-.cblock .go { margin-top: 10px; }
-.cblock--wide { grid-column: 1 / -1; }
-.cblock--wide p { font-size: 1rem; word-break: break-word; }
-
-.hours { width: 100%; border-collapse: collapse; margin-top: 24px; }
-.hours caption { text-align: left; font: 700 .74rem/1 var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); padding-bottom: 10px; }
-.hours th, .hours td { padding: 8px 14px; border-top: 1px solid var(--line); font-weight: 400; text-align: left; }
-.hours tr:last-child th, .hours tr:last-child td { border-bottom: 1px solid var(--line); }
-.hours td { text-align: right; font-variant-numeric: tabular-nums; }
-.hours .closed td { color: var(--mute); }
-.hours .today th, .hours .today td { background: var(--black); color: #fff; font-weight: 700; border-color: var(--black); }
-.hours .today th::after { content: "Today"; margin-left: 10px; font: 700 .62rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
-
-.map { background: var(--grey); min-height: 400px; height: 100%; border: 1px solid var(--line); }
-.map iframe { display: block; width: 100%; height: 100%; min-height: 400px; border: 0; }
-
-/* ---------- footer ---------- */
-
-.foot { background: var(--black); color: rgba(255, 255, 255, .8); }
-.foot__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.1fr; gap: 36px; padding: 44px 0 34px; }
-.foot__logo { width: 178px; }
-.foot__brand p { margin-top: 14px; max-width: 28ch; font-size: .97rem; color: rgba(255, 255, 255, .64); }
-.foot h3 { color: #fff; font-size: .78rem; letter-spacing: .16em; margin-bottom: 12px; }
-.foot li, .foot p { font-size: .97rem; }
-.foot ul { display: grid; gap: 5px; }
-.foot a { text-decoration: none; }
-.foot a:hover { color: #fff; text-decoration: underline; }
-.foot__links a { font: 600 .76rem/1 var(--head); letter-spacing: .1em; text-transform: uppercase; }
-.foot .row { display: flex; justify-content: space-between; gap: 16px; max-width: 240px; }
-.foot__social { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; }
-.foot__social .ic { width: 20px; height: 20px; }
-.legal { border-top: 1px solid rgba(255, 255, 255, .14); padding: 15px 0 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: .82rem; color: rgba(255, 255, 255, .5); }
-
-/* ---------- phone action bar ---------- */
-
+/* phone-only action bar, shown once the bar under the hero has scrolled away */
 .bar { display: none; }
 
-/* ---------- tablet ---------- */
+/* ---------- narrower screens ---------- */
 
-@media (max-width: 1140px) {
-  .nav { gap: 22px; }
-  .hdr__in { gap: 22px; }
-  .hdr__cta { display: none; }
-  .util__in { white-space: nowrap; }
-  .util__links a:first-child, .hero__lead .wide { display: none; }
-  .tiles { grid-template-columns: 1fr 1fr; }
-  .foot__grid { grid-template-columns: 1fr 1fr; }
-  .hero__copy { padding-left: 150px; }
+@media (max-width: 1100px) {
+  .now { grid-template-columns: 1fr 1fr; }
+  .now__call { grid-column: 1 / -1; }
+  .hdr__in, .nav { gap: 24px; }
+  .hero__copy { padding-left: 144px; }
 }
 
 @media (max-width: 900px) {
-  .util { font-size: .64rem; letter-spacing: .08em; }
-  .util__in { padding-left: 0; min-height: 36px; white-space: nowrap; }
-  .util__links a:first-child, .util__links a:last-child { display: none; }
-  .hdr__in { height: 66px; padding-left: 138px; }
-  .tab { top: 0; width: 124px; height: 104px; padding-bottom: 12px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 0 100%); }
-  .tab img { width: 98px; }
-  .hdr.is-stuck .hdr__in { height: 60px; }
-  .hdr.is-stuck .tab { width: 124px; height: 60px; }
+  :root { --sec: 48px; --l: 28px; --m: 19px; --b: 16px; }
+  .wrap { width: min(100% - 40px, var(--wrap)); }
+  .hdr__in { height: 64px; padding-left: 0; }
+  .tab { width: 120px; height: 100px; padding-bottom: 8px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
+  .tab img { width: 92px; }
+  .hdr.is-stuck .tab { width: 120px; }
   .hdr.is-stuck .tab__mini { width: 76px; }
+  .hdr__call { display: none; }
 
-  .menu { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; border-radius: 2px; background: var(--black); color: #fff; cursor: pointer; }
-  .menu .ic { width: 22px; height: 22px; }
+  .menu { display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 2px; background: var(--black); color: #fff; cursor: pointer; }
+  .menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
   .menu .x { display: none; }
   .hdr.open .menu .x { display: block; }
   .hdr.open .menu .bars { display: none; }
-  .nav { position: absolute; left: -24px; right: -24px; top: 100%; display: none; flex-direction: column; align-items: stretch; gap: 0; background: var(--black); padding: 44px 24px 24px; }
+  .nav { position: absolute; left: -20px; right: -20px; top: 100%; display: none; flex-direction: column; align-items: stretch; gap: 0; background: var(--black); color: #fff; padding: 48px 20px 24px; }
+  .hdr.is-stuck .nav { padding-top: 8px; }
   .hdr.open .nav { display: flex; }
-  .nav a { color: #fff; font-size: .95rem; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
-  .nav a:hover { color: var(--soft); border-bottom-color: rgba(255, 255, 255, .14); }
-  .nav .nav__call { display: inline-flex; margin-top: 20px; border: 0; padding: 12px 28px; color: var(--black); }
+  .nav a { padding: 16px 0; }
+  .nav .nav__call { display: inline-flex; margin-top: 16px; padding: 0 20px; font-size: var(--b); letter-spacing: 0; text-transform: none; }
 
   .hero { height: auto; }
-  .hero__img { position: relative; width: 100%; height: clamp(250px, 56vw, 400px); object-position: 22% 66%; }
-  .hero__edge, .hero__panel { position: relative; clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
-  .hero__edge { display: block; width: 100%; height: 46px; margin-top: -46px; }
-  .hero__panel { width: 100%; margin-top: -36px; }
-  .hero__copy { padding: 54px 24px 78px; }
-  h1 { font-size: clamp(2rem, 7.6vw, 3rem); }
+  .hero__img { position: relative; width: 100%; height: clamp(240px, 56vw, 380px); object-position: 22% 66%; }
+  .hero__panel { position: relative; width: 100%; margin-top: -32px; clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); }
+  .hero__copy { padding: 64px 20px 76px; }
 
-  .strap { grid-template-columns: 1fr; margin-top: -52px; }
-  .strap__msg { padding: 17px 22px; }
-  .strap__cta { padding: 17px 22px; justify-content: space-between; }
+  .now { grid-template-columns: 1fr; margin-top: -48px; }
+  .now > * { padding: 20px 24px; }
+  .now__call { grid-column: auto; }
+  .now__call b { font-size: var(--l); }
 
-  .about__grid, .team__grid, .first__grid, .contact__grid { grid-template-columns: 1fr; }
-  .about__media { order: -1; }
-  .rated { left: 0; top: 0; }
-  .quotes { grid-template-columns: 1fr; }
-  .know { grid-template-columns: 1fr; }
-  .map, .map iframe { min-height: 310px; }
+  .two, .quotes, .find { grid-template-columns: 1fr; gap: 24px; }
+  .ages li { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .ages p { grid-column: 1 / -1; }
+  .quotes { gap: 32px; }
+  .know { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+  .sign { margin: 0; }
+  .map, .map iframe { min-height: 320px; }
 }
 
-/* ---------- phone ---------- */
-
 @media (max-width: 620px) {
-  body { font-size: 16px; padding-bottom: 56px; }
-  .wrap { width: min(100% - 40px, var(--wrap)); }
-  .nav { left: -20px; right: -20px; padding-inline: 20px; }
-  .hdr.is-stuck .nav { padding-top: 6px; }
-  .notice { font-size: .72rem; }
-  .util__in { justify-content: center; }
-  .util__links, .wide { display: none; }
-  .band__hours span:not(.wide) { display: block; }
-  h1 .script { margin-top: .04em; }
-  .hero__btns .btn { width: 100%; }
-  .tiles { grid-template-columns: 1fr; }
-  .checks { grid-template-columns: 1fr; }
-  .cblocks { grid-template-columns: 1fr; }
-  .foot__grid { grid-template-columns: 1fr; gap: 24px; padding: 36px 0 28px; }
-  .strap__cta b { font-size: 1.35rem; }
-  .plate { padding: 18px 20px; }
-  .plate h3 { font-size: 1.2rem; }
-
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: 1.2fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--black); box-shadow: 0 -6px 20px rgba(0, 0, 0, .2); }
-  .bar .btn { min-height: 56px; border-radius: 0; padding: 10px; }
+  body { padding-bottom: 56px; }
+  .find__blocks { grid-template-columns: 1fr; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--black); transform: translateY(100%); transition: transform .2s ease-out; }
+  .past .bar { transform: none; }
+  .bar .btn { height: 56px; border-radius: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tile__img img { transition: none; }
+  .bar, .hdr__call, .hdr__in { transition: none; }
 }
 </style>
 </head>
@@ -469,31 +314,7 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
 
 <a class="skip" href="#main">Skip to content</a>
 
-<svg class="icons" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.2l1.6 4-2 1.500a12 12 0 0 0 5.700 5.700l1.500-2 4 1.600V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.600l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.900z"/></symbol>
-  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.600 21v-7.400h2.500l.400-3h-2.900V8.700c0-.900.300-1.500 1.500-1.500h1.500V4.500c-.300 0-1.200-.100-2.200-.100-2.200 0-3.700 1.300-3.700 3.800v2.400H8.200v3h2.500V21z"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3 10h18M7 15h3"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.200 19 6v5.200c0 4.300-2.900 7.900-7 9.300-4.100-1.400-7-5-7-9.300V6z"/><path d="m9 12 2.200 2.200 3.900-4.200"/></symbol>
-  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.500" r="1.600"/><path d="M11 8v5.500h4.500L17.500 18M9.200 10.800a5 5 0 1 0 6 7.200M11 10.500h3.500"/></symbol>
-  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-</svg>
-
 <div class="notice">Concept preview built for Geaux Family Health. Not the live website.</div>
-
-<div class="util">
-  <div class="wrap util__in">
-    <span class="util__status" data-status><i></i><span>Mon to Thu 8 to 5 · Fri 8 to 12</span></span>
-    <div class="util__links">
-      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>2900 Forsythe Ave, Monroe, LA</a>
-      <a href="tel:+13186004364"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(318) 600-4364</a>
-      <a href="https://www.facebook.com/profile.php?id=100063606251624" target="_blank" rel="noopener" aria-label="Geaux Family Health on Facebook"><svg class="ic ic--fill" aria-hidden="true"><use href="#i-fb"/></svg></a>
-    </div>
-  </div>
-</div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr__in">
@@ -501,18 +322,18 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
       <img class="tab__full" src="img/logo-white.png" width="1038" height="706" alt="Geaux Family Health">
       <img class="tab__mini" src="img/wordmark-white.png" width="990" height="568" alt="">
     </a>
-    <nav class="nav" id="nav" aria-label="Main">
+    <nav class="nav caps" id="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#providers">Providers</a>
       <a href="#reviews">Reviews</a>
-      <a href="#new-patients">New Patients</a>
-      <a href="#contact">Hours &amp; Location</a>
+      <a href="#new-patients">New patients</a>
+      <a href="#contact">Hours and location</a>
       <a class="btn btn--white nav__call" href="tel:+13186004364">Call (318) 600-4364</a>
     </nav>
-    <a class="btn btn--black hdr__cta" href="tel:+13186004364"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call to Schedule</a>
+    <a class="btn hdr__call" href="tel:+13186004364">Call (318) 600-4364</a>
     <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-      <svg class="ic bars" aria-hidden="true"><use href="#i-bars"/></svg>
-      <svg class="ic x" aria-hidden="true"><use href="#i-x"/></svg>
+      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
 </header>
@@ -521,245 +342,137 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
 
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-h">
-    <img class="hero__img" src="img/clinic-exterior.jpg" width="1800" height="1013" alt="The Geaux Family Health clinic at 2900 Forsythe Avenue, with its white brick sign and red roses out front" fetchpriority="high">
-    <span class="hero__edge" aria-hidden="true"></span>
+    <img class="hero__img" src="img/clinic-exterior.jpg" srcset="img/clinic-exterior-900.jpg 900w, img/clinic-exterior.jpg 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1013" alt="The Geaux Family Health clinic at 2900 Forsythe Avenue, with its white brick sign and red roses out front" fetchpriority="high">
     <div class="hero__panel">
       <div class="hero__copy">
-        <p class="hero__lead">Family Practice<span class="wide"> Clinic</span> · Monroe, LA</p>
-        <h1 id="hero-h">Care for your whole family <span class="script">under one roof</span></h1>
-        <p class="hero__text">From infancy through geriatrics, Geaux Family Health looks after every generation at one clinic on Forsythe Avenue.</p>
-        <div class="hero__btns">
-          <a class="btn btn--white" href="tel:+13186004364"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (318) 600-4364</a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">Get Directions</a>
-        </div>
+        <h1 id="hero-h">Care for your whole family <span class="script">under one roof<br>on Forsythe</span></h1>
+        <p class="hero__text">Tiffany Terra and Angela Belanger, family nurse practitioners, see patients from infancy through geriatrics.</p>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="strap">
-      <div class="strap__msg">
-        <strong>New patients are welcome</strong>
-        <span>We see patients by appointment, Monday through Friday.</span>
+    <div class="now" id="now" data-status>
+      <div class="now__state">
+        <p class="now__line"><i></i><span>Monday to Friday</span></p>
+        <p class="now__hours">Monday to Thursday 8&nbsp;AM to 5&nbsp;PM, Friday 8&nbsp;AM to 12&nbsp;PM</p>
       </div>
-      <a class="strap__cta" href="tel:+13186004364">
-        <span><small>Call to schedule</small><b>(318) 600-4364</b></span>
-        <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+      <a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">
+        <span class="n2900" aria-hidden="true"><i>2</i><i>9</i><i>0</i><i>0</i></span>
+        <span class="addr__t"><span class="vh">2900 </span>Forsythe Avenue<br>Monroe, LA 71201<br><u>Directions</u></span>
+      </a>
+      <a class="now__call" href="tel:+13186004364">
+        <span class="caps">Call the clinic</span>
+        <b>(318) 600-4364</b>
       </a>
     </div>
   </div>
 
   <!-- ================= ABOUT ================= -->
-  <section class="about" aria-labelledby="about-h">
-    <div class="wrap about__grid">
-      <div class="about__text">
-        <h2 id="about-h">One clinic for <span>every generation</span></h2>
+  <section class="sec about" aria-labelledby="about-h">
+    <div class="wrap two">
+      <h2 id="about-h">One clinic for every generation</h2>
+      <div>
         <p class="lead">Family practice means we treat the whole household, not one age group. Our nurse practitioners see newborns, school-age kids, working parents and retirees, and a lot of the time they are all related.</p>
         <p>Seeing the same providers year after year matters. They know your history and what has changed since your last visit, so you are not starting over with someone new each time.</p>
-
-        <h3>Patients often come to us for</h3>
-        <ul class="checks">
-          <li>Annual checkups</li>
-          <li>Sick visits</li>
-          <li>Diabetes care</li>
-          <li>High blood pressure</li>
-          <li>Anxiety</li>
-          <li>Immunizations</li>
-          <li>Allergies</li>
-          <li>School &amp; sports physicals</li>
-        </ul>
-
-        <a class="btn btn--black" href="#services">See our services</a>
-      </div>
-
-      <div class="about__media">
-        <img src="img/family.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A grandmother laughing with her adult son and teenage granddaughter">
-        <a class="rated" href="https://www.google.com/maps/search/?api=1&amp;query=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA" target="_blank" rel="noopener" aria-label="Rated 4.6 out of 5 from 42 Google reviews">
-          <b>4.6</b>
-          <span>
-            <span class="stars" aria-hidden="true">
-              <svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg>
-              <span class="stars__on"><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg></span>
-            </span>
-            <small>42 Google reviews</small>
-          </span>
-        </a>
       </div>
     </div>
   </section>
 
   <!-- ================= SERVICES ================= -->
-  <section class="services" id="services" aria-labelledby="services-h">
+  <section class="sec sec--grey" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <div class="head head--center">
-        <h2 id="services-h">Care at every <span>stage of life</span></h2>
-        <p>We look after patients from their first week to their ninth decade. Here is what visits usually cover at each age.</p>
-      </div>
-
-      <div class="tiles">
-        <article class="tile">
-          <div class="tile__img">
-            <img src="img/care-infant.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A mother holding her smiling baby up to her face">
-            <div class="tile__plate"><h3>Infants &amp; Toddlers</h3><span>Birth to 3</span></div>
-          </div>
-          <div class="tile__body">
-            <p>Well-baby checkups, growth tracking and the first rounds of shots, with time for a new parent’s questions.</p>
-            <ul>
-              <li>Well-baby visits</li>
-              <li>Immunizations</li>
-              <li>Growth &amp; milestones</li>
-              <li>Sick visits</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tile">
-          <div class="tile__img">
-            <img src="img/care-child.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A nurse giving a young boy a high five on the exam table">
-            <div class="tile__plate"><h3>Kids &amp; Teens</h3><span>Ages 4 to 17</span></div>
-          </div>
-          <div class="tile__body">
-            <p>Physicals for school and sports, plus the fevers and sore throats that never wait for a good time.</p>
-            <ul>
-              <li>School &amp; sports physicals</li>
-              <li>Colds, flu &amp; strep</li>
-              <li>Immunizations</li>
-              <li>Asthma &amp; allergies</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tile">
-          <div class="tile__img">
-            <img src="img/care-adult.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A nurse checking a smiling woman’s blood pressure">
-            <div class="tile__plate"><h3>Adults</h3><span>Ages 18 to 64</span></div>
-          </div>
-          <div class="tile__body">
-            <p>A yearly wellness exam, and steady help with the conditions that need regular attention.</p>
-            <ul>
-              <li>Annual wellness exams</li>
-              <li>Diabetes care</li>
-              <li>Blood pressure &amp; cholesterol</li>
-              <li>Anxiety &amp; depression</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tile">
-          <div class="tile__img">
-            <img src="img/care-senior.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A nurse in blue scrubs laughing with an older woman">
-            <div class="tile__plate"><h3>Seniors</h3><span>Ages 65 and up</span></div>
-          </div>
-          <div class="tile__body">
-            <p>Regular visits that keep medications, long-term conditions and screenings on track.</p>
-            <ul>
-              <li>Wellness visits</li>
-              <li>Medication reviews</li>
-              <li>Chronic condition care</li>
-              <li>Screenings &amp; vaccines</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <div class="services__foot">
-        <p>Not sure whether we treat something? Call and ask.</p>
-        <a class="btn btn--black" href="tel:+13186004364"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(318) 600-4364</a>
-      </div>
+      <h2 id="services-h">Care at every stage of life</h2>
+      <ul class="ages">
+        <li>
+          <h3>Infants and toddlers</h3>
+          <span>Birth to 3</span>
+          <p>Well-baby checkups, immunizations, growth and milestone checks, and sick visits.</p>
+        </li>
+        <li>
+          <h3>Kids and teens</h3>
+          <span>4 to 17</span>
+          <p>School and sports physicals, immunizations, colds, flu and strep, asthma and allergies.</p>
+        </li>
+        <li>
+          <h3>Adults</h3>
+          <span>18 to 64</span>
+          <p>Annual wellness exams, diabetes care, blood pressure and cholesterol, anxiety and depression.</p>
+        </li>
+        <li>
+          <h3>Seniors</h3>
+          <span>65 and up</span>
+          <p>Wellness visits, medication reviews, care for long-term conditions, screenings and vaccines.</p>
+        </li>
+      </ul>
+      <p class="ages__ask">Not sure whether we treat something? Call <a href="tel:+13186004364">(318) 600-4364</a> and ask.</p>
     </div>
   </section>
 
   <!-- ================= PROVIDERS ================= -->
-  <section class="team" id="providers" aria-labelledby="team-h">
-    <div class="wrap team__grid">
+  <section class="sec team" id="providers" aria-labelledby="team-h">
+    <div class="wrap two">
       <div>
-        <h2 id="team-h">Meet Tiffany <span>&amp; Angela</span></h2>
+        <h2 id="team-h">Meet Tiffany and Angela</h2>
         <p>Geaux Family Health is led by two family nurse practitioners. They examine, diagnose, order lab work and prescribe, and they follow your family from one year to the next.</p>
-        <blockquote>
+      </div>
+      <div>
+        <ul class="people">
+          <li>
+            <h3>Tiffany Terra, FNP</h3>
+            <span>Family nurse practitioner</span>
+          </li>
+          <li>
+            <h3>Angela Belanger, FNP</h3>
+            <span>Family nurse practitioner</span>
+          </li>
+        </ul>
+        <blockquote class="said">
           “Tiffany and Angie … take the best care of my family!”
           <cite>Shea R., Google review</cite>
         </blockquote>
-      </div>
-
-      <div class="plates">
-        <div class="plate">
-          <div>
-            <h3>Tiffany Terra, FNP</h3>
-            <p>Family Nurse Practitioner</p>
-          </div>
-          <span class="ok">Accepting new patients</span>
-        </div>
-        <div class="plate">
-          <div>
-            <h3>Angela Belanger, FNP</h3>
-            <p>Family Nurse Practitioner</p>
-          </div>
-          <span class="ok">Accepting new patients</span>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- ================= REVIEWS ================= -->
-  <section class="reviews" id="reviews" aria-labelledby="rev-h">
+  <section class="sec sec--grey reviews" id="reviews" aria-labelledby="rev-h">
     <div class="wrap">
-      <div class="head head--center">
-        <h2 id="rev-h">What our <span>patients say</span></h2>
-        <div class="scores">
-          <span class="score">
-            <b>4.6</b>
-            <span class="stars" aria-hidden="true">
-              <svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg>
-              <span class="stars__on"><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg></span>
-            </span>
-            42 Google reviews
-          </span>
-          <span class="score"><b>98%</b> recommend, 60 Facebook reviews</span>
+      <h2 id="rev-h">What patients say</h2>
+      <p class="reviews__score">Rated 4.6 out of 5 across 42 Google reviews. 98% of 60 Facebook reviewers recommend the clinic.</p>
+
+      <div class="quotes">
+        <div class="quotes__lead">
+          <blockquote>“I’ve been coming here for years and I absolutely love it.”</blockquote>
+          <cite>Michaela T., Google review</cite>
+        </div>
+        <div class="quotes__rest">
+          <div>
+            <blockquote>“An absolute great experience for my first visit with Tiffany!”</blockquote>
+            <cite>Kimberly W., Google review</cite>
+          </div>
+          <div>
+            <blockquote>“The receptionist was super nice and very accommodating to our busy schedule …”</blockquote>
+            <cite>Tony S., Google review</cite>
+          </div>
         </div>
       </div>
 
-      <div class="quotes">
-        <figure class="quote">
-          <blockquote>I’ve been coming here for years and I absolutely love it.</blockquote>
-          <footer>
-            <cite>Michaela T.<small>Google review</small></cite>
-            <span class="stars stars--full" aria-label="5 stars"><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg></span>
-          </footer>
-        </figure>
-        <figure class="quote">
-          <blockquote>An absolute great experience for my first visit with Tiffany!</blockquote>
-          <footer>
-            <cite>Kimberly W.<small>Google review</small></cite>
-            <span class="stars stars--full" aria-label="5 stars"><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg></span>
-          </footer>
-        </figure>
-        <figure class="quote">
-          <blockquote>The receptionist was super nice and very accommodating to our busy schedule …</blockquote>
-          <footer>
-            <cite>Tony S.<small>Google review</small></cite>
-            <span class="stars stars--full" aria-label="5 stars"><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg><svg class="ic--fill"><use href="#i-star"/></svg></span>
-          </footer>
-        </figure>
-      </div>
-
-      <div class="reviews__foot">
-        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA" target="_blank" rel="noopener">Read all reviews on Google</a>
-      </div>
+      <a class="reviews__more" href="https://www.google.com/maps/search/?api=1&amp;query=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA" target="_blank" rel="noopener">Read all reviews on Google</a>
     </div>
   </section>
 
   <!-- ================= FIRST VISIT ================= -->
-  <section class="first" id="new-patients" aria-labelledby="first-h">
+  <section class="sec" id="new-patients" aria-labelledby="first-h">
     <div class="wrap">
-      <div class="first__grid">
+      <div class="two">
         <div>
-          <h2 id="first-h">Your <span>first visit</span></h2>
-          <p>New patients are welcome. Here is how it works.</p>
-
+          <h2 id="first-h">Your first visit</h2>
+          <p class="first__intro">New patients are welcome. We see patients by appointment.</p>
           <ol class="steps">
             <li>
               <h3>Call to set up a time</h3>
-              <p>Reach the front desk at <a href="tel:+13186004364">(318) 600-4364</a> during office hours. We see patients by appointment, so please call ahead.</p>
+              <p>Reach the front desk at <a href="tel:+13186004364">(318) 600-4364</a> during office hours.</p>
             </li>
             <li>
               <h3>Bring the basics</h3>
@@ -771,26 +484,22 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
             </li>
           </ol>
         </div>
-
-        <figure class="signfig">
+        <figure class="sign">
           <img src="img/clinic-sign.jpg" width="1100" height="856" loading="lazy" decoding="async" alt="The white brick sign at 2900 Forsythe Avenue reading Geaux Family Health and Spa Terra, with red roses planted in front">
-          <figcaption><i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></i><span>Look for the white brick sign at 2900 Forsythe Avenue. We share the building with Spa Terra.</span></figcaption>
+          <figcaption>Look for the white brick sign. The clinic shares the building with Spa Terra.</figcaption>
         </figure>
       </div>
 
       <div class="know">
         <div>
-          <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
           <h3>Insurance</h3>
           <p>Coverage depends on your plan. Call and we will check yours before you come in.</p>
         </div>
         <div>
-          <svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>
           <h3>Payment</h3>
           <p>Credit cards, debit cards and mobile pay are accepted at the front desk.</p>
         </div>
         <div>
-          <svg class="ic" aria-hidden="true"><use href="#i-access"/></svg>
           <h3>Accessibility</h3>
           <p>Wheelchair-accessible entrance, parking and restroom.</p>
         </div>
@@ -798,54 +507,43 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
     </div>
   </section>
 
-  <!-- ================= CALL BAND ================= -->
-  <section class="band" aria-labelledby="band-h">
-    <img class="band__img" src="img/clinic-exterior.jpg" width="1800" height="1013" loading="lazy" decoding="async" alt="">
+  <!-- ================= CALL ================= -->
+  <section class="call" aria-labelledby="call-h">
     <div class="wrap">
-      <p class="script">Need to be seen?</p>
-      <h2 id="band-h">Give the clinic a call</h2>
-      <a class="band__phone" href="tel:+13186004364">(318) 600-4364</a>
-      <p class="band__hours"><span>Monday to Thursday, 8 to 5</span><span class="wide"> &nbsp;·&nbsp; </span><span>Friday, 8 to noon</span></p>
-      <div class="band__btns">
-        <a class="btn btn--white" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">Get Directions</a>
-        <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=100063606251624" target="_blank" rel="noopener">Message us on Facebook</a>
+      <div>
+        <h2 id="call-h">Need to be seen? Call the clinic</h2>
+        <p>Or <a href="https://www.facebook.com/profile.php?id=100063606251624" target="_blank" rel="noopener">send a message on Facebook</a>.</p>
       </div>
+      <a class="call__num" href="tel:+13186004364">(318) 600-4364</a>
     </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
+  <section class="sec" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="head">
-        <h2 id="contact-h">Find us on <span>Forsythe Avenue</span></h2>
-      </div>
-
-      <div class="contact__grid">
+      <h2 id="contact-h">Find us on Forsythe Avenue</h2>
+      <div class="find">
         <div>
-          <div class="cblocks">
-            <div class="cblock">
-              <h3>Visit</h3>
-              <p>2900 Forsythe Avenue<br>Monroe, LA 71201</p>
-              <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">Directions <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-            <div class="cblock">
-              <h3>Call</h3>
-              <p><a href="tel:+13186004364">(318) 600-4364</a><small>Fax (318) 605-3149</small></p>
-            </div>
-            <div class="cblock cblock--wide">
-              <h3>Email</h3>
-              <p><a href="mailto:geauxfamilyhealth@yahoo.com">geauxfamilyhealth@yahoo.com</a></p>
-            </div>
+          <div class="find__blocks">
+            <a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">
+              <span class="n2900" aria-hidden="true"><i>2</i><i>9</i><i>0</i><i>0</i></span>
+              <span class="addr__t"><span class="vh">2900 </span>Forsythe Avenue<br>Monroe, LA 71201<br><u>Directions</u></span>
+            </a>
+            <p>
+              <a href="tel:+13186004364">(318) 600-4364</a><br>
+              Fax (318) 605-3149<br>
+              <a class="find__mail" href="mailto:geauxfamilyhealth@yahoo.com">geauxfamilyhealth@yahoo.com</a>
+            </p>
           </div>
 
           <table class="hours">
-            <caption>Office hours</caption>
+            <caption class="caps">Office hours</caption>
             <tbody>
-              <tr data-day="1"><th scope="row">Monday</th><td>8:00 AM to 5:00 PM</td></tr>
-              <tr data-day="2"><th scope="row">Tuesday</th><td>8:00 AM to 5:00 PM</td></tr>
-              <tr data-day="3"><th scope="row">Wednesday</th><td>8:00 AM to 5:00 PM</td></tr>
-              <tr data-day="4"><th scope="row">Thursday</th><td>8:00 AM to 5:00 PM</td></tr>
-              <tr data-day="5"><th scope="row">Friday</th><td>8:00 AM to 12:00 PM</td></tr>
+              <tr data-day="1"><th scope="row">Monday</th><td>8 AM to 5 PM</td></tr>
+              <tr data-day="2"><th scope="row">Tuesday</th><td>8 AM to 5 PM</td></tr>
+              <tr data-day="3"><th scope="row">Wednesday</th><td>8 AM to 5 PM</td></tr>
+              <tr data-day="4"><th scope="row">Thursday</th><td>8 AM to 5 PM</td></tr>
+              <tr data-day="5"><th scope="row">Friday</th><td>8 AM to 12 PM</td></tr>
               <tr data-day="6" class="closed"><th scope="row">Saturday</th><td>Closed</td></tr>
               <tr data-day="0" class="closed"><th scope="row">Sunday</th><td>Closed</td></tr>
             </tbody>
@@ -862,44 +560,14 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
 
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <img class="foot__logo" src="img/logo-white.png" width="1038" height="706" loading="lazy" alt="Geaux Family Health">
-        <p>Family practice clinic caring for Monroe families, from infancy through geriatrics.</p>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <ul class="foot__links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#providers">Providers</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#new-patients">New Patients</a></li>
-          <li><a href="#contact">Hours &amp; Location</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Office hours</h3>
-        <ul>
-          <li class="row"><span>Mon to Thu</span><span>8 to 5</span></li>
-          <li class="row"><span>Friday</span><span>8 to 12</span></li>
-          <li class="row"><span>Sat &amp; Sun</span><span>Closed</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li>2900 Forsythe Avenue<br>Monroe, LA 71201</li>
-          <li><a href="tel:+13186004364">(318) 600-4364</a></li>
-          <li>Fax (318) 605-3149</li>
-        </ul>
-        <a class="foot__social" href="https://www.facebook.com/profile.php?id=100063606251624" target="_blank" rel="noopener"><svg class="ic ic--fill" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
-      </div>
+    <div class="foot__top">
+      <img class="foot__logo" src="img/logo-white.png" width="1038" height="706" loading="lazy" alt="Geaux Family Health">
+      <p>Family practice clinic caring for Monroe families, from infancy through geriatrics. Find the clinic on <a href="https://www.facebook.com/profile.php?id=100063606251624" target="_blank" rel="noopener">Facebook</a>.</p>
     </div>
     <div class="legal">
-      <span>© <span id="yr">2026</span> Geaux Family Health. If this is a medical emergency, call 911.</span>
+      <span>© <span id="yr">2026</span> Geaux Family Health. In a medical emergency, call 911.</span>
       <span>Concept preview. Details come from public listings and get confirmed with the clinic before launch.</span>
     </div>
   </div>
@@ -907,8 +575,8 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
 
 <!-- phone-only action bar -->
 <div class="bar">
-  <a class="btn btn--white" href="tel:+13186004364"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call the clinic</a>
-  <a class="btn btn--black" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+  <a class="btn btn--white" href="tel:+13186004364">Call the clinic</a>
+  <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Geaux+Family+Health%2C+2900+Forsythe+Ave%2C+Monroe%2C+LA+71201" target="_blank" rel="noopener">Directions</a>
 </div>
 
 <script>
@@ -932,44 +600,48 @@ h1 .script { display: block; margin: -.04em 0 0 -.03em; font-size: 1.62em; line-
     } catch (e) { return null; }
   }
 
-  function clock(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  function clock(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
 
   function officeStatus(now) {
     var t = HOURS[now.day];
     if (t && now.mins >= t[0] * 60 && now.mins < t[1] * 60) {
-      return { open: true, text: 'Open now · until ' + clock(t[1]) };
+      return { open: true, text: 'Open now until ' + clock(t[1]) };
     }
     if (t && now.mins < t[0] * 60) {
-      return { open: false, text: 'Closed · opens ' + clock(t[0]) + ' today' };
+      return { open: false, text: 'Closed. Opens today at ' + clock(t[0]) };
     }
     for (var i = 1; i <= 7; i++) {
       var d = (now.day + i) % 7;
       if (HOURS[d]) {
-        return { open: false, text: 'Closed · opens ' + (i === 1 ? 'tomorrow' : DAYS[d]) + ' at ' + clock(HOURS[d][0]) };
+        return { open: false, text: 'Closed. Opens ' + (i === 1 ? 'tomorrow' : DAYS[d]) + ' at ' + clock(HOURS[d][0]) };
       }
     }
     return null;
   }
 
+  var bar = doc.getElementById('now');
   var now = centralNow();
   if (now) {
     var s = officeStatus(now);
     if (s) {
-      doc.querySelectorAll('[data-status]').forEach(function (el) {
-        el.classList.toggle('is-open', s.open);
-        el.querySelector('span').textContent = s.text;
-      });
+      bar.classList.toggle('is-open', s.open);
+      bar.querySelector('.now__line span').textContent = s.text;
     }
     var row = doc.querySelector('.hours tr[data-day="' + now.day + '"]');
     if (row) row.classList.add('today');
   }
 
-  /* header: shrink the logo tab once the page scrolls */
+  /* The logo tab shrinks once the page scrolls. The call button in the header,
+     and the action bar on phones, appear once the bar under the hero is gone. */
   var hdr = doc.getElementById('hdr');
   var menu = doc.getElementById('menu');
-  function onScroll() { hdr.classList.toggle('is-stuck', window.scrollY > 90); }
+  function onScroll() {
+    hdr.classList.toggle('is-stuck', window.scrollY > 80);
+    doc.body.classList.toggle('past', bar.getBoundingClientRect().bottom < hdr.offsetHeight);
+  }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
   function setMenu(open) {
     hdr.classList.toggle('open', open);

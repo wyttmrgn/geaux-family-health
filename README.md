@@ -4,6 +4,15 @@ A one-page website concept for Geaux Family Health, 2900 Forsythe Avenue, Monroe
 
 This is a design preview, not the clinic's live website. The page carries a `noindex` tag that comes off at launch.
 
+## The idea
+
+The page is the sign out front: black and white, the clinic's own lettering, the number 2900, and whether the door is open.
+
+- The first screen is their building and sign. The bar under it says whether the clinic is open right now, gives the address and the phone number, and is the only place on that screen to call from.
+- The house number 2900 is set stacked, the way it is on their brick sign, wherever the address appears.
+- Text is set in PT Sans, which matches the "FAMILY HEALTH" line in their logo. The script in the headline (Birthstone Bounce) is the closest match to the logo's lettering and is used once.
+- No accent color. The only color is in the photographs and the green dot that shows the clinic is open.
+
 ## Where the details come from
 
 | Detail | Source |
@@ -17,31 +26,23 @@ This is a design preview, not the clinic's live website. The page carries a `noi
 
 ## Confirm with the clinic before launch
 
-- The services listed under "Care for every stage of life" and "Often seen for". These are standard family practice services, not a list the clinic published.
-- That both providers are accepting new patients, and how each wants her name and credentials written.
+- The four lines under "Care at every stage of life". These are standard family practice services, not a list the clinic published.
+- How each provider wants her name and credentials written.
 - Insurance wording. The page only says to call and check.
 - Permission to quote the reviews.
 
 ## Photos
 
-Real, from the clinic's Google listing:
+Both photos are the clinic's own, from its Google listing:
 
 - `img/clinic-exterior.jpg`, `img/clinic-exterior-900.jpg`, `img/clinic-sign.jpg` (the untouched download is in `img/originals/`)
 
-Stand-ins from Unsplash (free licence), to be replaced with the clinic's own photos:
-
-- `img/family.jpg` (photo-1585813597616-63e881759e9d)
-- `img/care-infant.jpg` (photo-1560707854-fb9a10eeaace)
-- `img/care-child.jpg` (photo-1708687045030-26702e62fc65)
-- `img/care-adult.jpg` (photo-1631815590058-860e4f83c1e8)
-- `img/care-senior.jpg` (photo-1765896387387-0538bc9f997e)
-
-The provider section has no portraits yet. Headshots of Tiffany and Angela would slot in beside their names.
+There are no stock photos on the page. Headshots of Tiffany and Angela, and photos from inside the clinic, would be the first things to add.
 
 ## Logo files
 
-Cut from the logo image the clinic uses on Facebook: `logo-white.png`, `logo-black.png`, `wordmark-*.png` (script and fleur-de-lis only, used in the header) and `fleur-*.png`. A vector file from the clinic would be sharper.
+Cut from the logo image the clinic uses on Facebook: `logo-white.png`, `logo-black.png`, `wordmark-*.png` (script and fleur-de-lis only, used in the header once the page scrolls) and `fleur-*.png`. A vector file from the clinic would be sharper.
 
 ## Hours
 
-The "Open now" badge and the highlighted row in the hours table read from the `HOURS` object at the bottom of `index.html`, in Central time.
+The open or closed line in the bar under the hero, and the bold row in the hours table, read from the `HOURS` object at the bottom of `index.html`, in Central time.
